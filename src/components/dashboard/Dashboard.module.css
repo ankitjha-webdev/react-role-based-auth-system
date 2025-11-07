@@ -1,0 +1,92 @@
+.dashboardLayout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-secondary);
+}
+
+.mainContainer {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.content {
+  flex: 1;
+  padding: var(--spacing-xl);
+  overflow-y: auto;
+  background-color: var(--bg-secondary);
+}
+
+/* Sidebar width */
+.mainContainer > aside {
+  width: 260px;
+  flex-shrink: 0;
+}
+
+/* Content area styling */
+.content {
+  max-width: 100%;
+}
+
+/* Mobile overlay */
+.overlay {
+  display: none;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .mainContainer {
+    position: relative;
+  }
+
+  .mainContainer > aside {
+    width: 250px;
+  }
+
+  .content {
+    padding: var(--spacing-md);
+    width: 100%;
+  }
+
+  .overlay {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 150;
+    animation: fadeIn var(--transition-fast);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Tablet responsive */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .mainContainer > aside {
+    width: 220px;
+  }
+
+  .content {
+    padding: var(--spacing-lg);
+  }
+}
+
+/* Desktop large screens */
+@media (min-width: 1440px) {
+  .content {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+}
