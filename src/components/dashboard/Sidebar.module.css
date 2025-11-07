@@ -1,5 +1,5 @@
 .sidebar {
-  background-color: var(--bg-dark);
+  background: linear-gradient(180deg, #111827 0%, #1f2937 100%);
   color: var(--text-light);
   height: 100%;
   overflow-y: auto;
@@ -7,13 +7,16 @@
 }
 
 .nav {
-  padding: var(--spacing-md) 0;
+  padding: var(--spacing-xl) 0;
 }
 
 .menuList {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
 .menuItem {
@@ -25,29 +28,47 @@
   align-items: center;
   gap: var(--spacing-md);
   padding: var(--spacing-md) var(--spacing-xl);
-  color: #cbd5e1;
+  color: #9ca3af;
   text-decoration: none;
   font-size: 0.9375rem;
   font-weight: 500;
   transition: all var(--transition-fast);
   border-left: 3px solid transparent;
+  position: relative;
+}
+
+.menuLink::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transform: scaleY(0);
+  transition: transform var(--transition-fast);
 }
 
 .menuLink:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: var(--text-light);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e5e7eb;
+  padding-left: calc(var(--spacing-xl) + 0.25rem);
 }
 
 .menuLink:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid #667eea;
   outline-offset: -2px;
-  background-color: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .menuLink.active {
-  background-color: rgba(37, 99, 235, 0.1);
-  color: var(--text-light);
-  border-left-color: var(--color-primary);
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.05) 100%);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.menuLink.active::before {
+  transform: scaleY(1);
 }
 
 .icon {
@@ -56,10 +77,12 @@
   align-items: center;
   justify-content: center;
   width: 1.5rem;
+  flex-shrink: 0;
 }
 
 .label {
   flex: 1;
+  letter-spacing: 0.01em;
 }
 
 /* Scrollbar styling */
@@ -68,7 +91,7 @@
 }
 
 .sidebar::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.2);
 }
 
 .sidebar::-webkit-scrollbar-thumb {
@@ -87,9 +110,10 @@
     top: 0;
     left: 0;
     bottom: 0;
-    width: 250px;
+    width: 280px;
     z-index: 200;
     transform: translateX(-100%);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.3);
   }
 
   .sidebar.open {
@@ -99,6 +123,10 @@
   .menuLink {
     padding: var(--spacing-md) var(--spacing-lg);
   }
+  
+  .menuLink:hover {
+    padding-left: calc(var(--spacing-lg) + 0.25rem);
+  }
 }
 
 /* Tablet responsive */
@@ -106,6 +134,10 @@
   .menuLink {
     padding: var(--spacing-sm) var(--spacing-lg);
     font-size: 0.875rem;
+  }
+  
+  .menuLink:hover {
+    padding-left: calc(var(--spacing-lg) + 0.25rem);
   }
 
   .icon {
@@ -118,5 +150,18 @@
   .menuLink {
     min-height: 48px;
     padding: var(--spacing-md) var(--spacing-lg);
+  }
+  
+  .menuLink:hover {
+    padding-left: var(--spacing-lg);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .menuLink,
+  .menuLink::before {
+    transition: none;
   }
 }

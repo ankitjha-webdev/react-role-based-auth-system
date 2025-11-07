@@ -1,39 +1,32 @@
 .header {
-  background-color: var(--bg-primary);
-  border-bottom: 1px solid var(--border-color);
-  box-shadow: var(--shadow-sm);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.container {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: var(--spacing-md) var(--spacing-xl);
-  max-width: 100%;
+  justify-content: space-between;
+  padding: var(--spacing-md) var(--spacing-2xl);
+  height: var(--header-height);
+  gap: var(--spacing-lg);
+  background-color: var(--bg-primary);
 }
 
 .leftSection {
   display: flex;
   align-items: center;
-  gap: var(--spacing-md);
+  gap: var(--spacing-lg);
 }
 
 .menuButton {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
-  background: transparent;
+  background-color: transparent;
   border: none;
+  border-radius: var(--border-radius);
   color: var(--text-primary);
   cursor: pointer;
-  border-radius: var(--border-radius);
-  transition: background-color var(--transition-fast);
+  transition: all var(--transition-fast);
 }
 
 .menuButton:hover {
@@ -45,18 +38,23 @@
   outline-offset: 2px;
 }
 
-.menuButton:active {
-  background-color: var(--bg-active);
-}
-
-.logo h1 {
+.menuIcon {
   font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--color-primary);
-  margin: 0;
+  line-height: 1;
 }
 
-.userSection {
+.logo {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+  user-select: none;
+}
+
+.rightSection {
   display: flex;
   align-items: center;
   gap: var(--spacing-lg);
@@ -66,62 +64,91 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: var(--spacing-xs);
+  gap: 0.125rem;
 }
 
 .userName {
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
   color: var(--text-primary);
+  line-height: 1.2;
 }
 
 .userRole {
-  font-size: 0.75rem;
+  font-size: var(--font-size-xs);
   color: var(--text-secondary);
-  text-transform: capitalize;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: var(--font-weight-medium);
+  padding: 0.125rem 0.5rem;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+  border-radius: var(--border-radius-full);
+  border: 1px solid rgba(102, 126, 234, 0.2);
 }
 
 .logoutButton {
   padding: var(--spacing-sm) var(--spacing-lg);
-  background-color: var(--color-danger);
-  color: var(--text-light);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: #ffffff;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   border: none;
   border-radius: var(--border-radius);
-  font-size: 0.875rem;
-  font-weight: 500;
   cursor: pointer;
-  transition: background-color var(--transition-fast);
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.logoutButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.logoutButton:hover::before {
+  opacity: 1;
 }
 
 .logoutButton:hover {
-  background-color: #dc2626;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.35);
 }
 
 .logoutButton:active {
-  transform: translateY(1px);
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(102, 126, 234, 0.25);
 }
 
 .logoutButton:focus-visible {
-  outline: 2px solid var(--color-danger);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+.logoutButton span {
+  position: relative;
+  z-index: 1;
 }
 
 /* Mobile responsive */
 @media (max-width: 768px) {
-  .container {
-    padding: var(--spacing-sm) var(--spacing-md);
+  .header {
+    padding: var(--spacing-md) var(--spacing-lg);
   }
 
   .menuButton {
     display: flex;
   }
 
-  .logo h1 {
-    font-size: 1.25rem;
-  }
-
-  .userSection {
-    gap: var(--spacing-sm);
+  .logo {
+    font-size: var(--font-size-lg);
   }
 
   .userInfo {
@@ -130,35 +157,80 @@
 
   .logoutButton {
     padding: var(--spacing-sm) var(--spacing-md);
-    font-size: 0.8125rem;
-    min-width: 70px;
+    font-size: var(--font-size-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .leftSection {
+    gap: var(--spacing-md);
+  }
+
+  .rightSection {
+    gap: var(--spacing-sm);
+  }
+
+  .logo {
+    font-size: var(--font-size-base);
+  }
+
+  .logoutButton span {
+    display: none;
+  }
+
+  .logoutButton::after {
+    content: '→';
+    position: relative;
+    z-index: 1;
+    font-size: 1.25rem;
   }
 }
 
 /* Tablet responsive */
 @media (min-width: 769px) and (max-width: 1024px) {
-  .container {
-    padding: var(--spacing-md) var(--spacing-lg);
+  .header {
+    padding: var(--spacing-md) var(--spacing-xl);
   }
 
-  .logo h1 {
-    font-size: 1.375rem;
+  .userInfo {
+    gap: 0.0625rem;
   }
 
   .userName {
-    font-size: 0.8125rem;
+    font-size: var(--font-size-xs);
   }
 
   .userRole {
-    font-size: 0.6875rem;
+    font-size: 0.625rem;
   }
 }
 
-/* Touch-friendly on mobile devices */
+/* Touch-friendly on mobile */
 @media (hover: none) and (pointer: coarse) {
   .menuButton,
   .logoutButton {
     min-height: 44px;
     min-width: 44px;
+  }
+  
+  .logoutButton:hover {
+    transform: none;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .logoutButton,
+  .logoutButton::before,
+  .menuButton {
+    transition: none;
+  }
+  
+  .logoutButton:hover {
+    transform: none;
   }
 }

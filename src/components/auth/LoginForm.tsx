@@ -114,7 +114,7 @@ export const LoginForm = () => {
         className={styles.submitButton}
         disabled={isLoading}
       >
-        {isLoading ? 'Signing in...' : 'Sign In'}
+        <span>{isLoading ? 'Signing in...' : 'Sign In'}</span>
       </button>
     </form>
   );
